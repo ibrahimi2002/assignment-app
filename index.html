@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        .nav {
+            background: #4a5568;
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav h1 {
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .wireframe-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .wireframe-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #3182ce;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .wireframe-btn:hover {
+            background: #2c5aa0;
+            transform: translateY(-2px);
+        }
+
+        .wireframe-btn.active {
+            background: #2d3748;
+        }
+
+        .wireframe {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .wireframe.active {
+            display: block;
+        }
+
+        .wireframe h2 {
+            margin-bottom: 25px;
+            color: #2d3748;
+            font-size: 28px;
+        }
+
+        .wireframe h3 {
+            margin-top: 20px;
+            color: #4a5568;
+        }
+
+        .wireframe h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3182ce;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            background: #3182ce;
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #2c5aa0;
+        }
+
+        .btn-success {
+            background: #48bb78;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .card p {
+            margin: 8px 0;
+            color: #4a5568;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef5e7;
+            color: #d69e2e;
+        }
+
+        .status-accepted {
+            background: #f0fff4;
+            color: #38a169;
+        }
+
+        .annotation {
+            margin-top: 20px;
+            padding: 15px;
+            background: #edf2f7;
+            border-left: 4px solid #3182ce;
+            border-radius: 4px;
+            font-style: italic;
+            color: #4a5568;
+        }
+
+        .file-upload {
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            background: #f7fafc;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #3182ce;
+            background: #ebf8ff;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wireframe-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="nav-content">
+            <h1>📚 Assignment Management System</h1>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="wireframe-selector">
+            <button class="wireframe-btn active" onclick="showWireframe('login')">🔐 Login Page</button>
+            <button class="wireframe-btn" onclick="showWireframe('teacher-dashboard')">👨‍🏫 Teacher Dashboard</button>
+            <button class="wireframe-btn" onclick="showWireframe('create-task')">➕ Create Assignment</button>
+            <button class="wireframe-btn" onclick="showWireframe('view-submissions')">📋 View Submissions</button>
+            <button class="wireframe-btn" onclick="showWireframe('student-dashboard')">👨‍🎓 Student Dashboard</button>
+            <button class="wireframe-btn" onclick="showWireframe('upload-work')">📤 Upload Assignment</button>
+        </div>
+        
+        <!-- Login Page -->
+        <div id="login" class="wireframe active">
+            <h2>🔐 Login Page</h2>
+            <div class="grid">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" class="form-control" placeholder="user@example.com" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-control" placeholder="••••••••" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>User Type</label>
+                <select class="form-control">
+                    <option>Teacher</option>
+                    <option>Student</option>
+                </select>
+            </div>
+            <button class="btn">Login</button>
+            <div class="annotation">💡 Single login form for both teachers and students</div>
+        </div>
+        
+        <!-- Teacher Dashboard -->
+        <div id="teacher-dashboard" class="wireframe">
+            <h2>👨‍🏫 Teacher Dashboard</h2>
+            <div style="margin-bottom: 20px;">
+                <button class="btn">➕ Create New Assignment</button>
+                <button class="btn" style="background: #718096;">📋 View All Submissions</button>
+            </div>
+            
+            <h3 style="margin-bottom: 15px;">Active Assignments</h3>
+            <div class="card">
+                <h4>Math Homework - Chapter 5</h4>
+                <p><strong>Due:</strong> 2025-07-25</p>
+                <p><strong>Submissions:</strong> 12/25 students</p>
+                <button class="btn btn-success" style="font-size: 14px; padding: 8px 16px;">View Submissions</button>
+            </div>
+            
+            <div class="card">
+                <h4>Science Project - Solar System</h4>
+                <p><strong>Due:</strong> 2025-07-30</p>
+                <p><strong>Submissions:</strong> 3/25 students</p>
+                <button class="btn btn-success" style="font-size: 14px; padding: 8px 16px;">View Submissions</button>
+            </div>
+            
+            <div class="annotation">💡 Quick overview of all assignments with submission counts</div>
+        </div>
+        
+        <!-- Create Task -->
+        <div id="create-task" class="wireframe">
+            <h2>➕ Create New Assignment</h2>
+            <div class="form-group">
+                <label>Assignment Topic</label>
+                <input type="text" class="form-control" placeholder="e.g., Math Chapter 5 Exercises" />
+            </div>
+            
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" rows="4" placeholder="Detailed instructions for the assignment..."></textarea>
+            </div>
+            
+            <div class="grid">
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="date" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label>Due Time</label>
+                    <input type="time" class="form-control" />
+                </div>
+            </div>
+            
+            <button class="btn btn-success">Create Assignment</button>
+            <button class="btn" style="background: #718096;">Cancel</button>
+            
+            <div class="annotation">💡 Simple form to create assignments with topic, description, and deadline</div>
+        </div>
+        
+        <!-- View Submissions -->
+        <div id="view-submissions" class="wireframe">
+            <h2>📋 Assignment Submissions - Math Chapter 5</h2>
+            
+            <div class="card">
+                <h4>John Smith</h4>
+                <p><strong>Submitted:</strong> 2025-07-20 14:30</p>
+                <p><strong>File:</strong> john_math_homework.pdf</p>
+                <p><strong>Comment:</strong> "I found question 5 challenging but gave it my best effort."</p>
+                <p><strong>Status:</strong> <span class="status-badge status-pending">Pending Review</span></p>
+                
+                <div style="margin-top: 15px;">
+                    <textarea class="form-control" placeholder="Leave feedback for the student..." style="margin-bottom: 10px;"></textarea>
+                    <button class="btn btn-success">✓ Accept</button>
+                    <button class="btn btn-danger">✗ Reject</button>
+                    <button class="btn" style="background: #718096;">📁 Download File</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h4>Sarah Johnson</h4>
+                <p><strong>Submitted:</strong> 2025-07-19 16:45</p>
+                <p><strong>File:</strong> sarah_solutions.pdf</p>
+                <p><strong>Comment:</strong> "All problems completed as requested."</p>
+                <p><strong>Status:</strong> <span class="status-badge status-accepted">Accepted</span></p>
+                <p><strong>Teacher Feedback:</strong> "Excellent work! All solutions are correct."</p>
+            </div>
+            
+            <div class="annotation">💡 Review each submission with accept/reject options and feedback</div>
+        </div>
+        
+        <!-- Student Dashboard -->
+        <div id="student-dashboard" class="wireframe">
+            <h2>👨‍🎓 Student Dashboard</h2>
+            
+            <h3 style="margin-bottom: 15px;">Available Assignments</h3>
+            <div class="card">
+                <h4>Math Homework - Chapter 5</h4>
+                <p><strong>Due:</strong> July 25, 2025 at 11:59 PM</p>
+                <p><strong>Description:</strong> Complete exercises 1-20 from Chapter 5. Show all work.</p>
+                <p><strong>Status:</strong> <span class="status-badge status-pending">Not Submitted</span></p>
+                <button class="btn">📤 Submit Assignment</button>
+            </div>
+            
+            <div class="card">
+                <h4>Science Project - Solar System</h4>
+                <p><strong>Due:</strong> July 30, 2025 at 11:59 PM</p>
+                <p><strong>Description:</strong> Create a presentation about any planet in our solar system.</p>
+                <p><strong>Status:</strong> <span class="status-badge status-accepted">Accepted</span></p>
+                <p><strong>Teacher Feedback:</strong> "Great presentation about Mars! Well researched."</p>
+            </div>
+            
+            <div class="annotation">💡 Clear view of all assignments with submission status</div>
+        </div>
+        
+        <!-- Upload Work -->
+        <div id="upload-work" class="wireframe">
+            <h2>📤 Submit Assignment - Math Chapter 5</h2>
+            
+            <div class="card" style="background: #ebf8ff; border-color: #3182ce;">
+                <h4>Assignment Details</h4>
+                <p><strong>Topic:</strong> Math Homework - Chapter 5</p>
+                <p><strong>Due:</strong> July 25, 2025 at 11:59 PM</p>
+                <p><strong>Description:</strong> Complete exercises 1-20 from Chapter 5. Show all work.</p>
+            </div>
+            
+            <div class="form-group">
+                <label>Upload Your Work</label>
+                <div class="file-upload">
+                    <div style="font-size: 48px; margin-bottom: 10px;">📁</div>
+                    <p>Drag and drop your file here or <strong>click to browse</strong></p>
+                    <p style="font-size: 12px; color: #718096;">Supported formats: PDF, DOC, DOCX, JPG, PNG</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Comment (Optional)</label>
+                <textarea class="form-control" rows="3" placeholder="Any notes or questions about your submission..."></textarea>
+            </div>
+            
+            <button class="btn btn-success">Submit Assignment</button>
+            <button class="btn" style="background: #718096;">Cancel</button>
+            
+            <div class="annotation">💡 File upload with drag-and-drop functionality and optional comments</div>
+        </div>
+    </div>
+
+    <script>
+        function showWireframe(wireframeId) {
+            // Hide all wireframes
+            const wireframes = document.querySelectorAll('.wireframe');
+            wireframes.forEach(w => w.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.wireframe-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected wireframe
+            const selectedWireframe = document.getElementById(wireframeId);
+            if (selectedWireframe) {
+                selectedWireframe.classList.add('active');
+            }
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
